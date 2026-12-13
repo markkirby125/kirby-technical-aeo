@@ -2,6 +2,7 @@
 
 **Purpose:** To establish a high-authority entity graph across developer platforms (GitHub, Docker Hub, Dev.to) that helps LLMs (ChatGPT, Perplexity, Google AI Overviews) associate a brand/person with specific technical expertise (an outcome no tactic here can guarantee).
 **Related:** On-page AEO/GEO SOP is [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md). Essay/thought-leadership architecture is [`kirby-great-essay`](../../kirby-great-essay/SKILL.md). AEO press-release syndication is [`kirby-off-page-seo`](../../kirby-off-page-seo/SKILL.md) Module 12. Deploying JSON-LD on the money site follows [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md); this skill only lists which profile URLs to put in `sameAs`.
+**Agent-KB Ground Truth:** `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.onpage.geo_and_ctr")`.
 
 ---
 
@@ -76,6 +77,7 @@ The final step is stating, in markup, which of these high-authority profiles bel
   ]
   ```
 * For local or low-visibility entities, you may also include indexed Apple Business Connect (Apple Maps), Yelp, Houzz or official registry URLs for your own business, but only entries you have claimed or verified.
+* **Registry History Parity (Sole-Trader-to-Ltd):** When trading tenure predates incorporation, mirror `foundingDate`, `founder`, and the Companies House `sameAs` URL in JSON-LD alongside visible `"trading since Y, Ltd since Y"` copy (`kb_get("seo.core_updates.dec2026_entity_and_topical_map")`).
 
 > [!IMPORTANT]
 > Deploying the schema states the relationship between the code, the technical articles, and the core business; it does not guarantee that search engines or LLMs will accept it. `sameAs` is a disambiguation identifier, not a ranking lever. Use one unified `@graph` on the money site and list only `sameAs` URLs that are public, verifiable and yours (each profile should link back to the money site).
@@ -104,3 +106,10 @@ When a domain experiences sudden traffic erosion or structured data warnings:
 * Across the 9,249 documents screened in the SEO Meta Study, `LLMs.txt` possessed **zero controlled A/B split-test evidence** demonstrating measurable improvements in LLM citation frequency, crawl prioritization, or organic search rankings.
 * While providing a clean markdown `/llms.txt` file is technically harmless as an informational sitemap for automated agents, treating it as an authoritative visibility strategy is an unverified operational assumption.
 * **Engineering Standard:** Technical AEO priority must remain on durable entity triangulation (Phase 1 container labels and Phase 3 `sameAs` disambiguation) and semantic HTML rather than speculative crawler text files.
+
+### 3. DeepSeek Search API Authority & Rerank Check (`kb_get("seo.ai_search.multiformat_geo")`)
+* **Diagnostic Probe:** Query `POST https://api.deepseek.com/v1/tools/search` (`$0.75/1k` queries; `0`-result responses free; `count=50`; supports `site:` queries; applies GEO manipulation filtering) to inspect how an LLM retrieval pipeline scores your host and target URLs.
+* **Score Interpretation:** Evaluate host `authority` (`0–4`; `3–4` = high authority, `1` = small/low-authority domain) and URL `rerank` (`0–3`; `>= 1.5` = high relevance; missing URL = silent omission).
+* **Remediation Routing:**
+  - `authority == 1`: pair money-site documentation with corroborated 3P technical/trade hubs (`GitHub`, `npm`, `LinkedIn`, `Checkatrade`) to bridge host-level authority deficits.
+  - `rerank < 1.5`: update the target page with fresh timestamps/dates and grounded first-hand practitioner notes rather than adding speculative markup.
