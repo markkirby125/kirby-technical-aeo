@@ -2,7 +2,7 @@
 
 **Purpose:** To establish a high-authority entity graph across developer platforms (GitHub, Docker Hub, Dev.to) that helps LLMs (ChatGPT, Perplexity, Google AI Overviews) associate a brand/person with specific technical expertise (an outcome no tactic here can guarantee).
 **Related:** On-page AEO/GEO SOP is [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md). Essay/thought-leadership architecture is [`kirby-great-essay`](../../kirby-great-essay/SKILL.md). AEO press-release syndication is [`kirby-off-page-seo`](../../kirby-off-page-seo/SKILL.md) Module 12. Deploying JSON-LD on the money site follows [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md); this skill only lists which profile URLs to put in `sameAs`.
-**Agent-KB Ground Truth:** `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.onpage.geo_and_ctr")`.
+**Agent-KB Ground Truth:** `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.onpage.geo_and_ctr")`, `kb_get("seo.technical.agentic_seo_workflows")`.
 
 ---
 
@@ -30,6 +30,10 @@ Search engines and LLMs heavily weight technical platforms (DA 90+). A bare repo
   [![Docker Pulls](https://img.shields.io/docker/pulls/user/repo?style=flat-square&logo=docker)](https://hub.docker.com/r/user/repo)
   ```
 * *Result:* Docker links to GitHub. GitHub links to Docker. Both link to the Money Site.
+
+### 3. Open-Source Repo + YouTube Walkthrough Passive Authority Loop
+* **Mechanism (`kb_get("seo.technical.agentic_seo_workflows")`, Daniel Agrici Dec 2026 case — directional, single-source, unverified):** Pair genuinely useful free open-source utilities/repositories with companion YouTube walkthrough demos linking directly to canonical documentation and money pages. This **may earn** passive editorial links and branded search demand without cold link outreach — it is **no-outreach authority**, not "zero links." **Anti-manipulation rule:** never buy, trade, or artificially solicit GitHub stars.
+* **Mandatory EMD + Portfolio Concentration Caveat:** In the observed 4-site portfolio (`100K+` clicks over the reported cumulative snapshot; exact measurement window unverified), one breakout exact-match domain (`claude-seo.md`, `35K+` organic GitHub stars) drove **`~78.8%` of clicks** (`78.8K`), and 3 of 4 sites were EMDs targeting breakout developer queries. **Never** extrapolate or promise identical traffic or citation velocity on non-EMD commercial or local B2B domains.
 
 ---
 
