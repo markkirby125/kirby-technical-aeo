@@ -2,7 +2,7 @@
 
 **Purpose:** To establish a high-authority entity graph across developer platforms (GitHub, Docker Hub, Dev.to) that helps LLMs (ChatGPT, Perplexity, Google AI Overviews) associate a brand/person with specific technical expertise (an outcome no tactic here can guarantee).
 **Related:** On-page AEO/GEO SOP is [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md). Essay/thought-leadership architecture is [`kirby-great-essay`](../../kirby-great-essay/SKILL.md). AEO press-release syndication is [`kirby-off-page-seo`](../../kirby-off-page-seo/SKILL.md) Module 12. Deploying JSON-LD on the money site follows [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md); this skill only lists which profile URLs to put in `sameAs`.
-**Agent-KB Ground Truth:** `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.onpage.geo_and_ctr")`, `kb_get("seo.technical.agentic_seo_workflows")`.
+**Agent-KB Ground Truth:** `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.onpage.geo_and_ctr")`, `kb_get("seo.technical.agentic_seo_workflows")`, `kb_get("seo.links.pdf_and_entity_seeding")`.
 
 ---
 
@@ -82,6 +82,7 @@ The final step is stating, in markup, which of these high-authority profiles bel
   ```
 * For local or low-visibility entities, you may also include indexed Apple Business Connect (Apple Maps), Yelp, Houzz or official registry URLs for your own business, but only entries you have claimed or verified.
 * **Registry History Parity (Sole-Trader-to-Ltd):** When trading tenure predates incorporation, mirror `foundingDate`, `founder`, and the Companies House `sameAs` URL in JSON-LD alongside visible `"trading since Y, Ltd since Y"` copy (`kb_get("seo.core_updates.dec2026_entity_and_topical_map")`).
+* **Offsite EPUB / Book KGMID Binding (`kb_get("seo.links.pdf_and_entity_seeding")`):** Once a genuine 30–50p technical guide published via Google Books Partner + KDP/Author Central + Goodreads resolves a `/g/...` KGMID (`21–28d`), bind the Google Books URL, Amazon ASIN, and `/g/...` KGMID into root `sameAs`.
 
 > [!IMPORTANT]
 > Deploying the schema states the relationship between the code, the technical articles, and the core business; it does not guarantee that search engines or LLMs will accept it. `sameAs` is a disambiguation identifier, not a ranking lever. Use one unified `@graph` on the money site and list only `sameAs` URLs that are public, verifiable and yours (each profile should link back to the money site).
@@ -117,3 +118,8 @@ When a domain experiences sudden traffic erosion or structured data warnings:
 * **Remediation Routing:**
   - `authority == 1`: pair money-site documentation with corroborated 3P technical/trade hubs (`GitHub`, `npm`, `LinkedIn`, `Checkatrade`) to bridge host-level authority deficits.
   - `rerank < 1.5`: update the target page with fresh timestamps/dates and grounded first-hand practitioner notes rather than adding speculative markup.
+
+### 4. Dual-Format PDF Canonicalization & SSR HTML-First Rule (`kb_get("seo.links.pdf_and_entity_seeding")`)
+* **Google PDF Pipeline (Oct 13, 2026 Mueller/Splitt):** Google converts selectable text PDFs to an HTML-like document, follows clickable links (across 57 document types), and surfaces indexed PDFs in AI Overviews and AI Mode—while scanned/image-only PDFs fail text and link extraction.
+* **SSR HTML Dominance (`>90%` of AI citations):** Always publish own commercial facts, pricing, and accreditations in SSR HTML first; treat third-party PDFs as opportunistic only (never run dedicated PDF link-building campaigns).
+* **Own-Domain Dual-Format Canonical Header:** When offering downloadable PDFs (guides, spec sheets, lead magnets), serve the HTTP response header `Link: <https://domain/target/>; rel="canonical"` via Cloudflare Worker/`_headers`/origin server so external PDF backlinks pass equity to the canonical SSR HTML page without SERP cannibalization (or serve `X-Robots-Tag: noindex`). Embed selectable brand text and clickable canonical SSOT URLs inside every PDF.
